@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Galerie Produits</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      /* =====================
+       VARIABLES THEME
+    ====================== */
+      :root {
+        --bg: #f4f4f4;
+        --card-bg: #ffffff;
+        --text: #222;
+        --accent: #4f46e5;
+        --shadow: rgba(0, 0, 0, 0.12);
+      }
+
+      body.dark {
+        --bg: #0f172a;
+        --card-bg: #1e293b;
+        --text: #e5e7eb;
+        --accent: #38bdf8;
+        --shadow: rgba(0, 0, 0, 0.4);
+      }
+
+      /* =====================
+       BASE
+    ====================== */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        transition: background 0.4s ease, color 0.4s ease;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 2rem;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      button.toggle {
+        padding: 0.6rem 1.2rem;
+        border: none;
+        border-radius: 999px;
+        cursor: pointer;
+        background: var(--accent);
+        color: white;
+        font-weight: 600;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+
+      button.toggle:hover {
+        transform: scale(1.05);
+        opacity: 0.9;
+      }
+
+      /* =====================
+       GALERIE
+    ====================== */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        padding: 2rem;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: 1.2rem;
+        overflow: hidden;
+        box-shadow: 0 20px 40px var(--shadow);
+        min-height: 430px;
+        display: flex;
+        flex-direction: column;
+        transform: translateY(20px);
+        opacity: 0;
+        animation: fadeIn 0.6s ease forwards;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+      }
+
+      .card:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 30px 60px var(--shadow);
+      }
+
+      .card img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        background: #e5e7eb;
+        transition: transform 0.4s ease;
+      }
+
+      .card:hover img {
+        transform: scale(1.08);
+      }
+
+      .card-content {
+        padding: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+
+      .card-content h2 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .card-content p {
+        font-size: 0.95rem;
+        opacity: 0.85;
+        margin-bottom: 1rem;
+        line-height: 1.4;
+      }
+
+      .price {
+        font-weight: bold;
+        color: var(--accent);
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+      }
+
+      .card-btn {
+        margin-top: auto;
+        padding: 0.7rem;
+        border-radius: 10px;
+        border: none;
+        background: var(--accent);
+        color: white;
+        cursor: pointer;
+        font-weight: 600;
+        transition: opacity 0.3s ease, transform 0.2s ease;
+      }
+
+      .card-btn:hover {
+        opacity: 0.85;
+        transform: translateY(-2px);
+      }
+
+      /* =====================
+       ANIMATIONS
+    ====================== */
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>🛍️ Galerie Produits</h1>
+      <button class="toggle" id="themeToggle">Mode sombre</button>
+    </header>
+
+    <section class="gallery">
+      <!-- Produit 1 -->
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+          alt="Montre connectée"
+          loading="lazy"
+        />
+        <div class="card-content">
+          <h2>Montre Connectée</h2>
+          <p>Suivez votre activité avec style et précision.</p>
+          <div class="price">129 €</div>
+          <button class="card-btn">Voir le produit</button>
+        </div>
+      </div>
+
+      <!-- Produit 2 -->
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+          alt="Casque audio"
+          loading="lazy"
+        />
+        <div class="card-content">
+          <h2>Casque Audio</h2>
+          <p>Son immersif et réduction de bruit active.</p>
+          <div class="price">89 €</div>
+          <button class="card-btn">Voir le produit</button>
+        </div>
+      </div>
+
+      <!-- Produit 3 -->
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1585386959984-a41552262f02?auto=format&fit=crop&w=800&q=80"
+          alt="Sac urbain"
+          loading="lazy"
+        />
+        <div class="card-content">
+          <h2>Sac Urbain</h2>
+          <p>Design minimaliste et pratique au quotidien.</p>
+          <div class="price">59 €</div>
+          <button class="card-btn">Voir le produit</button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const toggleBtn = document.getElementById("themeToggle");
+      const body = document.body;
+
+      // Charger le thème sauvegardé
+      if (localStorage.getItem("theme") === "dark") {
+        body.classList.add("dark");
+        toggleBtn.textContent = "Mode clair";
+      }
+
+      // Toggle thème
+      toggleBtn.addEventListener("click", () => {
+        body.classList.toggle("dark");
+        const isDark = body.classList.contains("dark");
+        toggleBtn.textContent = isDark ? "Mode clair" : "Mode sombre";
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+      });
+
+      // Fallback image si erreur
+      document.querySelectorAll(".card img").forEach((img) => {
+        img.onerror = () => {
+          img.src =
+            "https://via.placeholder.com/800x600?text=Image+indisponible";
+        };
+      });
+    </script>
+  </body>
+</html>
